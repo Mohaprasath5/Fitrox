@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Goals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/init-frame1.css">
+</head>
+<body>
+
+<h1>What are your goals?</h1>
+<div class="goals-container">
+  <div class="goal-card" data-goal="Flexibility">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtU0Vbo37CPlKYwfVqpuAJ4iwqtcthuDVlJQ&s" alt="Flexibility">
+    <p>Flexibility</p>
+  </div>
+  <div class="goal-card" data-goal="Bodybuilding">
+    <img src="https://images.pexels.com/photos/421160/pexels-photo-421160.jpeg?cs=srgb&dl=pexels-kinkate-421160.jpg&fm=jpg" alt="Bodybuilding">
+    <p>BodyBuilding</p>
+  </div>
+  <div class="goal-card" data-goal="Lean Muscle">
+    <img src="https://cdn.shopify.com/s/files/1/0744/0203/files/1.Header_e73db68e-cfdc-40cb-a330-e673b302a641.jpg?v=1705480606" alt="Lean Muscle">
+    <p>LeanMuscle</p>
+  </div>
+  <div class="goal-card" data-goal="Weight Loss">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvKkAQ4V4R9cCf6o-dnlwfkeXLkzG6qTOxzA&s" alt="Weight Loss">
+    <p>WeightLoss</p>
+  </div>
+  <div class="goal-card" data-goal="Sports Training">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMb2rI2Q0aT1K7GIZ3JufudkUHPBtwWJ80Aw&s" alt="Sports Training">
+    <p>SportsTraining</p>
+  </div>
+  <div class="goal-card" data-goal="Endurance">
+    <img src="https://images.pexels.com/photos/421160/pexels-photo-421160.jpeg?cs=srgb&dl=pexels-kinkate-421160.jpg&fm=jpg" alt="Endurance">
+    <p>Endurance</p>
+  </div>
+</div>
+
+<button class="continue-btn" disabled>Continue</button>
+
+<script>
+  const goalCards = document.querySelectorAll('.goal-card');
+  const continueBtn = document.querySelector('.continue-btn');
+  let selectedGoal = null;
+
+  goalCards.forEach(card => {
+    card.addEventListener('click', () => {
+      goalCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedGoal = card.dataset.goal;
+      continueBtn.disabled = false;
+    });
+  });
+
+  continueBtn.addEventListener('click', async () => {
+    if (selectedGoal) {
+        const token = localStorage.getItem('token');
+        await fetch('/save-data', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ selectedGoal })
+        });
+        window.location.href = "/init-frame2"; // Redirect to the next data collection page
+    }
+});
+
+</script>
+
+</body>
+</html>
